@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - FlashQuiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="neon-bg">
+
+<!-- NAVBAR -->
+<nav class="flashcards-nav">
+    <div class="logo">⚡ FlashQuiz</div>
+    <a href="dashboard.html" class="btn-outline">← Dashboard</a>
+</nav>
+
+<!-- MAIN -->
+<div class="flashcards-container">
+
+    <!-- CARD VIEW -->
+    <div class="flashcard-section">
+
+        <div class="flashcard-wrapper" onclick="flipCard()">
+            <div class="flashcard" id="flashcard">
+
+                <!-- FRONT -->
+                <div class="card-face front">
+                    <p id="questionText">Loading...</p>
+                    <span class="hint">Click to flip</span>
+                </div>
+
+                <!-- BACK -->
+                <div class="card-face back">
+                    <p id="answerText"></p>
+                    <span class="hint">Click to flip</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <button id="prevBtn" class="btn-outline">← Prev</button>
+
+            <span id="cardCounter" class="counter">1 / 0</span>
+
+            <button id="nextBtn" class="btn-outline">Next →</button>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar neon-card">
+        <h3>Your Cards</h3>
+        <div id="flashcardList"></div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function flipCard() {
+    document.getElementById("flashcard").classList.toggle("flip");
+}
+</script>
+
+</body>
+</html>

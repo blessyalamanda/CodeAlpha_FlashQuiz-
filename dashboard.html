@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - FlashQuiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="neon-bg">
+
+<!-- NAVBAR -->
+<nav class="dashboard-nav">
+    <div class="logo">⚡ FlashQuiz</div>
+
+    <div class="nav-menu">
+        <button class="nav-item active" data-page="flashcards">📇 Flashcards</button>
+        <button class="nav-item" data-page="quiz">🎯 Quiz</button>
+        <button class="nav-item" data-page="history">📊 History</button>
+    </div>
+
+    <div class="user-info">
+        <span id="usernameDisplay"></span>
+        <button id="logoutBtn" class="btn-outline">Logout</button>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="dashboard-content">
+
+    <!-- FLASHCARDS -->
+    <div id="flashcardsPage" class="page active">
+
+        <div class="page-header">
+            <h2>📇 My Flashcards</h2>
+            <button id="addFlashcardBtn" class="btn-primary">+ Add Card</button>
+        </div>
+
+        <div id="flashcardsList" class="flashcards-grid"></div>
+
+        <!-- MODAL -->
+        <div id="flashcardModal" class="modal">
+            <div class="modal-content neon-card">
+                <span class="close">&times;</span>
+                <h3 id="modalTitle">Add Flashcard</h3>
+
+                <form id="flashcardForm">
+                    <input type="hidden" id="flashcardId">
+
+                    <label>Question</label>
+                    <textarea id="question" required></textarea>
+
+                    <label>Answer</label>
+                    <textarea id="answer" required></textarea>
+
+                    <label>Category</label>
+                    <select id="category">
+                        <option>General</option>
+                        <option>Science</option>
+                        <option>Math</option>
+                        <option>History</option>
+                    </select>
+
+                    <label>Difficulty</label>
+                    <select id="difficulty">
+                        <option>Easy</option>
+                        <option>Medium</option>
+                        <option>Hard</option>
+                    </select>
+
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizPage" class="page">
+
+        <div class="page-header">
+            <h2>🎯 Quiz Mode</h2>
+        </div>
+
+        <div id="quizStart" class="neon-card center">
+            <h3>Ready to test yourself?</h3>
+            <button id="startQuizBtn" class="btn-primary">Start Quiz</button>
+        </div>
+
+        <div id="quizActive" style="display:none;">
+            <div class="quiz-header">
+                <span>Q <span id="currentQuestionNum"></span>/<span id="totalQuestions"></span></span>
+                <span>Score: <span id="currentScore"></span></span>
+            </div>
+
+            <div class="neon-card">
+                <h3 id="questionText"></h3>
+                <input id="answerInput" placeholder="Type answer...">
+                <button id="submitAnswerBtn" class="btn-primary">Submit</button>
+                <div id="answerFeedback"></div>
+            </div>
+
+            <button id="nextQuestionBtn" class="btn-outline">Next →</button>
+        </div>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div id="historyPage" class="page">
+
+        <div class="page-header">
+            <h2>📊 History</h2>
+        </div>
+
+        <div id="historyList" class="neon-card"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
